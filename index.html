@@ -69,6 +69,24 @@
 #skill-map{min-height:clamp(465px,58vh,740px);cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}#skill-map:focus-visible{outline:1px dashed #b8986d;outline-offset:-4px}#skill-map.is-turning,#skill-map.is-turning .skill-node{cursor:grabbing}#skill-stars,.dial-plane,.bearings{position:absolute;inset:0;width:100%;height:100%}#skill-stars,.bearings{pointer-events:none}#skill-stars{z-index:0}.skylet-drift{animation:chart-stardrift var(--period) ease-in-out var(--phase) infinite alternate}.skylet-glow{animation:chart-starglow var(--period) ease-in-out var(--phase) infinite alternate}@keyframes chart-stardrift{from{transform:translate(calc(var(--dx) * -.6),calc(var(--dy) * -.7))}to{transform:translate(var(--dx),var(--dy))}}@keyframes chart-starglow{from{opacity:.34}to{opacity:.92}}
 .dial-plane{z-index:1;animation:chart-hover 7.8s ease-in-out infinite}#routes{position:absolute;inset:0}#nodes{pointer-events:none}#nodes .skill-node{pointer-events:auto}.is-turning .dial-plane{animation-play-state:paused}@keyframes chart-hover{0%,100%{transform:translateY(2px)}49%{transform:translateY(-3px)}}.bearings{z-index:2}.bearing{position:absolute;display:grid;justify-items:center;align-content:center;transform:translate(-50%,-50%);line-height:1;color:#e2c188;text-shadow:0 1px 3px #10151e;isolation:isolate}.bearing b{font:700 clamp(1rem,1.8vw,1.65rem)/1 Poppins,sans-serif;letter-spacing:.03em}.bearing small{font:400 .57rem/1.5 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:#e0d4bf}.bearing i{position:absolute;display:block;width:7px;height:7px;background:#b6996b;transform:rotate(45deg);border:1px solid #e3c086}.bearing[data-bearing=n]{left:var(--cx,50%);top:calc(var(--cy) - var(--ry) * 1.05 - 17px)}.bearing[data-bearing=s]{left:var(--cx,50%);top:calc(var(--cy) + var(--ry) * 1.05 + 18px)}.bearing[data-bearing=w]{left:max(23px,calc(var(--cx) - var(--rx) * 1.05 - 27px));top:var(--cy,50%)}.bearing[data-bearing=e]{left:min(calc(100% - 23px),calc(var(--cx) + var(--rx) * 1.05 + 27px));top:var(--cy,50%)}.bearing[data-bearing=n] i{bottom:-6px}.bearing[data-bearing=s] i{top:-6px}.bearing[data-bearing=w] i{right:-10px}.bearing[data-bearing=e] i{left:-10px}.bearing[data-bearing=n] b{color:#ffedbb}.bearing[data-bearing=n] i{background:#f1cb7d}.skill-node.asleep{--node-d:31px}.skill-node.asleep .orb{background:transparent;outline:0;box-shadow:none;border:0;color:#a5a5b0}.skill-node.asleep .orb svg{width:94%;height:94%;opacity:.75}.skill-node.asleep .orb-label{background:transparent;color:#b3b3c1;font-size:.65rem}.skill-node.asleep:is(:hover,:focus-visible,.selected) .orb svg{opacity:1}.skill-node.asleep:is(:hover,:focus-visible,.selected) .orb{box-shadow:none}.skill-node.asleep.selected .orb::after{display:none}#skill-tip{z-index:5}.skill-node:is(:hover,:focus-visible){z-index:2}
 #nodes .orb-label{left:calc(50% + var(--lab-x,0px));top:calc(50% + var(--lab-y,22px))}
+#skills [hidden],#skill-detail [hidden]{display:none!important}
+#skill-tip{max-width:min(290px,calc(100% - 16px));white-space:normal}
+@media(min-width:1100px){
+ #skill-map{min-height:clamp(720px,76svh,900px)}
+ #nodes .skill-node.leaf{--node-d:34px}
+ #nodes .skill-node.asleep{--node-d:26px}
+}
+.detail-branches{display:grid;gap:8px}
+#skill-detail .detail-branches h4{margin:13px 0 0}
+#skill-detail #detail-children{display:grid;gap:5px;list-style:none;padding:0;margin:0}
+#skill-detail #detail-children li{margin:0}
+.detail-branches button{width:100%;min-height:44px;text-align:left;color:var(--ink);border:1px solid #435065;background:#151d2a;padding:6px 10px;font:400 .85rem/1.35 Poppins,'Segoe UI',sans-serif;touch-action:manipulation}
+#detail-children button{display:flex;align-items:center;justify-content:space-between;gap:9px;border-inline-start:2px solid var(--detail-node)}
+#detail-children small{font-size:.63rem;color:#c7bfbd;text-align:right}
+#detail-children small[aria-hidden]{font-size:1.1rem;color:var(--detail-node)}
+.detail-branches button:is(:hover,:focus-visible){background:#2a3447;border-color:#a79983}
+#detail-parent{width:fit-content;margin-top:3px;background:transparent;color:var(--gold);border:0;padding-inline:0}
+#detail-parent:is(:hover,:focus-visible){color:#fff1c4;text-decoration:underline}
 .dial-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;padding:12px 0 18px;border-top:1px solid #393c47;color:var(--ink)}.dial-reading p,.dial-input>span{font:400 .82rem/1.5 Poppins,'Segoe UI',sans-serif}.dial-reading small{display:block;font:400 .7rem/1.55 Poppins,'Segoe UI',sans-serif;color:#bec1cc}.dial-reading small span{color:#c9c5cb;margin-right:.25em}.dial-input{display:flex;align-items:center;gap:12px}.dial-input>span{color:#d8ccb9;font-size:.75rem}.turn-tools{display:flex;align-items:center;gap:2px}.turn-tools button{display:grid;place-items:center;width:44px;height:44px;padding:10px;background:#1e232d;border:1px solid #514f4c;color:#e0c797;touch-action:manipulation}.turn-tools button:hover,.turn-tools button:focus-visible{background:#30303a;border-color:#ab9067}.turn-tools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#skill-detail #detail-name{font-family:Poppins,'Segoe UI',sans-serif;font-weight:700;font-size:clamp(1.45rem,3vw,2rem)}
 @media(max-width:840px) and (min-width:661px){#arc .arc-grid{grid-template-columns:minmax(0,1fr) minmax(182px,29%)}}
 @media(max-width:664px){#skill-map{min-height:clamp(440px,54svh,640px)}.skill-node{width:44px;height:44px}.skill-node.asleep{--node-d:23px}.skill-node.asleep .orb-label{font-size:.57rem}.bearing b{font-size:.91rem}.bearing small{font-size:.44rem;letter-spacing:.05em}.bearing i{width:4px;height:4px}.bearing[data-bearing=w]{left:max(13px,calc(var(--cx) - var(--rx) * 1.05 - 17px))}.bearing[data-bearing=e]{left:min(calc(100% - 13px),calc(var(--cx) + var(--rx) * 1.05 + 17px))}.bearing[data-bearing=w] i{right:-4px}.bearing[data-bearing=e] i{left:-4px}.dial-foot{flex-wrap:wrap;align-items:flex-start;gap:6px}.dial-input{flex-wrap:wrap;gap:7px}.dial-reading p{font-size:.78rem}.dial-reading small{font-size:.66rem}.dial-input>span{font-size:.7rem}.dial-foot .turn-tools button{height:44px;width:44px}}
@@ -86,12 +104,47 @@
 @keyframes dial-label{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
 @keyframes dial-fade{from{opacity:0}}
 @keyframes dial-ring{0%{opacity:.55;transform:scale(1)}70%{opacity:0}100%{opacity:0;transform:scale(1.55)}}
-.ring-arc,.ring-crawl{transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}
-.dial-anim.is-live .ring-arc{animation:dial-fade .5s ease-out calc(.25s + var(--ring-dur) * .04) backwards,dial-arcspin var(--ring-dur) linear infinite}
+.ring-arc,.ring-crawl{opacity:0;pointer-events:none}
+.dial-anim.is-live .ring-arc{animation:dial-fade .5s ease-out calc(.25s + var(--ring-dur) * .04) backwards,dial-arctravel var(--ring-dur) linear infinite}
 .dial-anim.is-live .ring-crawl{animation:dial-fade .6s ease-out .5s backwards,dial-arccrawl var(--ring-dur) linear infinite}
-.dial-anim.is-live .ring-arc,.dial-anim.is-live .ring-crawl{opacity:1}
-@keyframes dial-arcspin{from{transform:rotate(calc(var(--ring-dir) * 0deg))}to{transform:rotate(calc(var(--ring-dir) * 360deg))}}
+.dial-anim.is-live .ring-arc{opacity:.85}.dial-anim.is-live .ring-crawl{opacity:1}
+@keyframes dial-arctravel{from{stroke-dashoffset:0px}to{stroke-dashoffset:calc(var(--ring-dir) * -100px)}}
 @keyframes dial-arccrawl{from{stroke-dashoffset:0}to{stroke-dashoffset:calc(var(--ring-dir) * -96px)}}
+
+/* One constellation heartbeat: gold echoes, colored route comets, then node arrivals. */
+.dial-signals{pointer-events:none}
+.dial-wake,.dial-spark,.dial-arrival{opacity:0}
+.dial-wake,.dial-arrival{transform-box:fill-box;transform-origin:center;fill:none;vector-effect:non-scaling-stroke}
+.dial-wake{stroke:#f2d9a4;stroke-width:1.55;filter:drop-shadow(0 0 4px #edb95c);--wake-delay:.40s}
+.dial-wake.echo{stroke:#f7d394;stroke-width:.8;stroke-dasharray:1 6;--wake-delay:.63s}
+.spark-tail{fill:currentColor;opacity:.40}
+.spark-streak{fill:currentColor;opacity:.92}
+.spark-head{fill:#fff4db;filter:drop-shadow(0 0 5px currentColor)}
+.dial-arrival{stroke:currentColor;stroke-width:1.35;filter:drop-shadow(0 0 5px currentColor)}
+@media(prefers-reduced-motion:no-preference){
+ .dial-anim.is-live .dial-wake{animation:dial-wake var(--signal-cycle) linear var(--wake-delay) infinite paused}
+ .dial-anim.is-live .dial-spark{animation:dial-signal var(--signal-cycle) linear var(--signal-delay) infinite paused}
+ .dial-anim.is-live .dial-arrival{animation:dial-arrival var(--signal-cycle) linear var(--signal-delay) infinite paused}
+ .dial-anim.is-live.signal-in-view:not(.is-turning) :is(.dial-wake,.dial-spark,.dial-arrival){animation-play-state:running}
+ .is-turning .dial-signals{visibility:hidden}
+}
+@keyframes dial-wake{
+ 0%{opacity:0;transform:scale(.13)}
+ 3%{opacity:.73}
+ 8%{opacity:.42}
+ 18%,100%{opacity:0;transform:scale(2.25)}
+}
+@keyframes dial-signal{
+ 0%{opacity:0;transform:translateX(0)}
+ 2.3%,6.8%{opacity:1}
+ 9%{transform:translateX(var(--signal-travel))}
+ 10%,100%{opacity:0;transform:translateX(var(--signal-travel))}
+}
+@keyframes dial-arrival{
+ 0%,7.5%{opacity:0;transform:scale(1.25)}
+ 10%{opacity:.94;transform:scale(2.25)}
+ 16.5%,100%{opacity:0;transform:scale(3.1)}
+}
 @media(prefers-reduced-motion:reduce){.dial-plane,.skylet-drift,.skylet-glow,.dial-anim .skill-node .orb,.dial-anim .orb-label,.dial-anim #routes [data-line],.dial-anim #routes>g:first-child,.dial-anim .bearing,.dial-anim .skill-node.hub .orb::before,.dial-anim .ring-arc,.dial-anim .ring-crawl{animation:none!important}.dial-anim:not(.is-live) .skill-node .orb,.dial-anim:not(.is-live) .orb-label,.dial-anim:not(.is-live) #routes>g,.dial-anim:not(.is-live) .bearing{opacity:1}}
 
 /* Catalogue relics: reserve room for the opened wings, not just the closed symbol. */
@@ -287,6 +340,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <symbol id="i-pen" viewBox="0 0 56 56"><path fill="#675478" d="M7 46h5v-5h3v-5h2v-7h4v-6h3v-5h4v-4h5v-4h6V7h9V4h4v9h-3v6h-5v5h-5v5h-5v5h-7v5h-8v3h-3v5h-4v4H7z"/><path fill="#bba1c9" d="M19 32h3v-7h3v-5h4v-4h5v-4h6v-2h9v3h-6v5h-5v4h-5v4h-6v4h-4v5h-4z"/><path fill="#e9d5e1" d="M25 24h2v-4h5v-4h4v-3h6v-1h6v2h-8v3h-5v4h-5v3z"/><path fill="#ddbe8b" d="M7 46h3v-3h4v-5h4v-4h4v-4h4v-4h5v-4h3v-3h4v-3h3v2h-3v3h-3v4h-5v3h-3v4h-4v4h-4v5h-3v4h-4v4H8z"/><path fill="#826f99" d="M33 25h6v-2h5v3h-5v3h-8v3h-6v-2h5v-3h3z"/><path fill="#eedaaf" d="M5 52v-3h3v-3h4v2H9v4z"/></symbol>
 <symbol id="i-sword" viewBox="0 0 56 56"><path fill="#6d614e" d="M7 46h6v-3h7v-3h13v2h9v3h6v2h5v3H4v-2h3z"/><path fill="#a48a67" d="M8 47h9v-3h7v-2h6v3h-8v2h-5v2H8z"/><path fill="#34506b" d="M17 44v-7h3v-6h3v-8h4v-6h6v5h-2v6h-3v6h-3v6h-4v4z"/><path fill="#cbd5dd" d="M19 41v-6h3v-6h2v-6h3v-5h4v4h-3v6h-3v7h-3v5z"/><path fill="#e9bd79" d="M20 12h5v3h7v3h6v3h3v4h-4v-2h-4v-2h-7v-3h-5v-2h-3v-3z"/><path fill="#976c43" d="M29 16v-5h3V6h3V2h5v4h-3v5h-3v6z"/><path fill="#e6b878" d="M33 5h3V2h4v3h-4v3h-3zm-2 7h3v2h-3z"/><path fill="#ead5a8" d="M17 45h3v2h-3zm15-2h5v2h-5z"/></symbol>
 <symbol id="i-wrench" viewBox="0 0 32 32"><path d="m20 5-3 5 4 4 6-3c1 5-3 9-8 8L9 28l-4-4 10-10c-2-5 0-9 5-9Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="24" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="11.5"/><circle cx="16" cy="16" r="3.1"/><path d="M5 13h8m6 0h8M16 19v8.5"/></g></symbol>
+<symbol id="i-truck" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M3 17h18v-6h5l3 5v6h-3m-5 0H12m-6 0H3v-5M3 8l15 4v5H7z"/><circle cx="9" cy="22" r="3"/><circle cx="24" cy="22" r="3"/></g></symbol>
+<symbol id="i-page" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3h12l6 6v20H7zM19 3v6h6M11 14h10m-10 5h10m-10 5h7"/></g></symbol>
 <symbol id="i-circuit" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="14" height="14"/><path d="M13 4v5m6-5v5m5 4h5m-5 6h5M13 23v5m6-5v5M4 13h5m-5 6h5M13 13h6v6h-6z"/></g></symbol>
 <symbol id="i-radio" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 27 6-13 6 13m-9-5h6M11 9c-4 3-4 7-1 10m11-10c4 3 4 7 1 10M7 5C1 10 1 18 6 23M25 5c6 5 6 13 1 18"/><circle cx="16" cy="12" r="2"/></g></symbol>
 <symbol id="i-map" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 8 8-4 10 4 8-4v21l-8 4-10-4-8 4Zm8-4v21m10-17v21"/><path d="m7 17 5-3 6 3 6-5" stroke-dasharray="2 2"/></g></symbol>
@@ -363,7 +419,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="end-colophon"><span>© 2026 Muhammad Afrizal S.R</span><a href="#profil">Kembali ke sampul ↑</a></div>
   </div>
 </footer>
-<dialog id="skill-detail" aria-labelledby="detail-name"><button class="close-detail" id="close-detail" type="button" aria-label="Tutup rincian skill">×</button><p class="over gold" id="detail-tag"></p><svg class="detail-icon" aria-hidden="true"><use id="detail-icon"/></svg><h3 id="detail-name"></h3><p id="detail-copy"></p><h4>Pencapaian &amp; bukti</h4><ul id="detail-proof"></ul><a class="detail-link" id="detail-link" hidden>Lihat entri di katalog ↑</a></dialog>
+<dialog id="skill-detail" aria-labelledby="detail-name">
+  <button class="close-detail" id="close-detail" type="button" aria-label="Tutup rincian skill">×</button>
+  <p class="over gold" id="detail-tag" hidden></p><svg class="detail-icon" aria-hidden="true"><use id="detail-icon"/></svg>
+  <h3 id="detail-name" tabindex="-1"></h3><p id="detail-copy"></p>
+  <h4 id="detail-proof-title">Pencapaian &amp; bukti</h4><ul id="detail-proof"></ul>
+  <a class="detail-link" id="detail-link" hidden>Lihat entri di katalog ↑</a>
+  <nav class="detail-branches" aria-label="Jelajah cabang skill">
+    <h4 id="detail-children-title" hidden>Cabang berikutnya</h4><ul id="detail-children" hidden></ul>
+    <button id="detail-parent" type="button" hidden></button>
+  </nav>
+</dialog>
 <noscript><p>Aktifkan JavaScript untuk memilih simpul, membuka sampel, dan mengganti karakter.</p></noscript>
 <script>(() => {
 'use strict';
@@ -416,78 +482,157 @@ const coverPreference='portfolio-rpg:cover-theme';
 function renderCover(day){const face=day?dayFace:nightFace;cover.dataset.sky=day?'day':'night';[identity,epithet,narrative].forEach((el,i)=>{el.textContent=face[i];el.lang=i===0?'id':'en'});reverse.setAttribute('aria-pressed',String(day));const hint=day?'Kembali ke sampul malam':'Buka sampul siang';reverse.setAttribute('aria-label',hint);reverse.title=hint}
 try{renderCover(localStorage.getItem(coverPreference)!=='night')}catch{renderCover(true)}
 reverse.addEventListener('click',()=>{const day=cover.dataset.sky==='night';renderCover(day);try{localStorage.setItem(coverPreference,cover.dataset.sky)}catch{/* Sandboxed previews may disallow persistent storage. */}});
-// Positions are fractions of each axis, never absolute viewport positions.
+/* Skill tree: normalized dial positions and evidence for each branch. */
 const skills=[
- {id:'system',group:'core',x:0,y:0,icon:'compass',label:'Membaca sistem',short:'Sistem',name:'Membaca sistem',tip:'Menelusuri hubungan antarkomponen sebelum menarik kesimpulan.',copy:'Titik temu pekerjaan di unit, perangkat telematika, dan penulisan cerita: memahami bagaimana bagian-bagian kecil menghasilkan satu sistem.',proof:['Latar belakang SMK Ototronik dan studi D4 Teknologi Rekayasa Pemeliharaan Alat Berat di Politeknik Astra.']},
- {id:'unit',group:'unit',x:-.44,y:.08,icon:'wrench',label:'Alat berat',short:'Alat berat',name:'Pemeliharaan alat berat',tip:'Melihat persoalan teknis dari kondisi unit di lapangan.',copy:'Pengalaman lapangan memberi konteks untuk mempelajari pemeliharaan, terutama pada light dump truck.',proof:['Magang sepuluh bulan di UT site Muara Lawa dengan fokus pada UD Trucks Quester.','PortaClean: sistem pembersih air filter portabel tertutup untuk pit service, dikerjakan bersama tim Venti Force Engineering.'],arc:'portaclean'},
- {id:'quester',parent:'unit',group:'unit',x:-.83,y:-.29,icon:'map',label:'Pengalaman site',short:'Site',name:'Pengalaman lapangan',tip:'Belajar dari unit yang benar-benar digunakan di site.',copy:'Cabang ini menandai pengalaman bekerja di lingkungan pemeliharaan unit, bukan simulasi di kelas.',proof:['Sepuluh bulan magang di UT site Muara Lawa, dengan fokus pada light dump truck UD Trucks Quester.']},
- {id:'oto',parent:'unit',group:'unit',x:-.70,y:.55,icon:'circuit',label:'Ototronik',short:'Ototronik',name:'Ototronik',tip:'Menghubungkan sisi mekanis kendaraan dengan elektronika.',copy:'Ototronik adalah titik keberangkatan sebelum aku mendalami pemeliharaan alat berat.',proof:['Menempuh pendidikan SMK Ototronik sebelum melanjutkan ke Politeknik Astra.']},
- {id:'tele',group:'tele',x:0,y:-.43,icon:'radio',label:'Telematika',short:'Telematika',name:'Telematika',tip:'Mengikuti perjalanan data dari unit ke pengguna.',copy:'Bagian ini berfokus pada pertanyaan tentang perpindahan informasi: apa yang dibaca, ke mana data dikirim, dan siapa yang membutuhkannya.',proof:['PALD: tiga node ESP32 mengirim payload LoRa 21 byte ke gateway ESP32-S3, lalu ke dashboard Firebase dan WhatsApp.','FGV: tiga node sungai mengirim level dan debit lewat LoRa ke gateway yang membaca pola banjirnya.']},
- {id:'iot',parent:'tele',group:'tele',x:-.34,y:-.86,icon:'circuit',label:'IoT alat berat',short:'IoT',name:'IoT pada alat berat',tip:'Menjembatani perangkat fisik dengan data dari unit.',copy:'Minat utamaku di cabang ini adalah bagaimana perangkat yang terpasang pada alat berat dapat memberi informasi yang berguna.',proof:['Uji fleet PALD (September 2026): tiga node online bersamaan di dashboard; satu siklus deep sleep node terukur 1.336 ms.']},
- {id:'data',parent:'tele',group:'tele',x:.36,y:-.83,icon:'map',label:'Alur data',short:'Alur data',name:'Alur data',tip:'Menelusuri asal, tujuan, dan kegunaan sebuah pesan.',copy:'Fokusnya bukan jumlah data, melainkan bagaimana sebuah informasi bisa dibaca dan digunakan kembali.',proof:['Payload 21 byte memuat kelembaban tiga kedalaman, kemiringan, hujan, getaran, dan posisi GPS; laju kemiringan dihitung ulang gateway dari selisih paket berurutan.','Jam Plus Guild: pesan WhatsApp bebas dosen diurai AI menjadi data quest terstruktur di spreadsheet.','Dorm Monitor: titik kerusakan pada peta lantai menjadi data laporan terstruktur di spreadsheet.'],arc:'jamplusguild'},
- {id:'write',group:'write',x:.44,y:.08,icon:'quill',label:'Penulisan',short:'Menulis',name:'Penulisan fiksi',tip:'Membangun tokoh dan konflik lewat adegan.',copy:'Menulis novel memberi ruang untuk menguji sudut pandang banyak karakter tanpa membuat semuanya berbicara dengan suara yang sama.',proof:['Menulis naskah fantasi Echoes of The Forgotten Lineage dengan nama pena AFTAKAA.'],arc:'echoes'},
- {id:'world',parent:'write',group:'write',x:.83,y:-.29,icon:'compass',label:'Worldbuilding',short:'Dunia',name:'Worldbuilding',tip:'Merancang dunia yang tetap konsisten ketika berpindah tokoh.',copy:'Di Echoes of The Forgotten Lineage, aku membangun latar fantasi lewat hubungan antartokoh dan aturan dunianya.',proof:['Karya dalam penulisan: Echoes of The Forgotten Lineage.'],arc:'echoes'},
- {id:'serial',parent:'write',group:'write',x:.70,y:.55,icon:'book',label:'Fiksi serial',short:'Serial',name:'Penulisan serial',tip:'Memecah cerita panjang menjadi episode yang saling mengait.',copy:'Format serial mengajarkanku menjaga kesinambungan cerita dari satu episode ke episode berikutnya.',proof:['Draft Season 1 Echoes of The Forgotten Lineage disusun sebagai rangkaian adegan.'],arc:'echoes'},
- {id:'team',group:'team',x:0,y:.49,icon:'star',label:'Kolaborasi',short:'Kolaborasi',name:'Kolaborasi tim',tip:'Mengembangkan dan membawa sebuah proyek ke kompetisi bersama tim.',copy:'Hasil tim dicatat sebagai hasil bersama; ini bukan klaim bahwa seluruh aspek DIGVISION dikerjakan sendiri.',proof:['Best Finalist Idea Track bersama tim DIGVISION ASTRATECH di Astranauts 2026.'],arc:'digvision'},
- {id:'compete',parent:'team',group:'team',x:-.22,y:.85,icon:'compass',label:'Kompetisi',short:'Lomba',name:'Pengalaman kompetisi',tip:'Membawa karya tim ke panggung Astranauts.',copy:'Cabang ini menandai pencapaian kompetisi, terpisah dari entri proyek yang membahas karyanya.',proof:['Best Finalist Idea Track, Astranauts 2026.'],arc:'astranauts'}
+ {id:'system',group:'core',x:0,y:0,icon:'compass',label:'Architect',tip:'Kemampuan untuk memahami setiap skill yang ada dan mengimplementasikannya',copy:'Passive skill, titik awal kemampuan untuk memahami cara dunia bekerja, passion, dan hobi demi menciptakan suatu susunan sistem yang membentuk diirnya sendiri.',proof:["Original's Afrizal passion: Heavy Equipment Engineering & Sovereign of Solitude"]},
+
+ {id:'auto',group:'unit',x:-.30,y:.04,icon:'wheel',label:'Otomotif',tip:'Memahami bagaimana sistem kendaraan bekerja sebagai satu kesatuan.',copy:'Dari kerja mekanis sampai kendali elektronik, otomotif jadi pintu masukku ke cara kendaraan bergerak, merespons, dan dirawat.'},
+ {id:'auto-electrical',parent:'auto',group:'unit',x:-.55,y:-.30,icon:'circuit',label:'Otomotif Elektronik',tip:'Membaca kelistrikan, sensor, dan kendali pada kendaraan.',copy:'Cabang untuk memahami hubungan antara catu daya, rangkaian, sensor, dan pengendali kendaraan.'},
+ {id:'ojt',parent:'auto-electrical',group:'unit',x:-.75,y:-.53,icon:'map',label:'Pengalaman OJT',tip:'Membawa dasar otomotif elektronik ke pengalaman kerja langsung.',copy:'On-the-job training memberi konteks untuk membaca gejala, mengikuti prosedur kerja, dan memahami penggunaan alat di lapangan.'},
+ {id:'scanner',parent:'auto-electrical',group:'unit',x:-.87,y:-.19,icon:'circuit',label:'Scanner Tools',tip:'Membaca kode gangguan dan data kendaraan dengan alat diagnostik.',copy:'Kode gangguan dan data langsung membantu mempersempit dugaan awal. Hasil dari scanner tetap perlu dibandingkan dengan gejala dan pemeriksaan pada kendaraan.'},
+ {id:'unit',parent:'auto',group:'unit',x:-.52,y:.40,icon:'wrench',label:'Alat Berat',tip:'Memahami kondisi unit dan alur perawatannya di lapangan.',copy:'Fokusnya bukan cuma mengenali komponen, tapi juga memahami kapan dan bagaimana unit bisa dirawat di lokasi kerja.',proof:['PortaClean: prototipe pembersih air filter portabel untuk pit service.'],arc:'portaclean'},
+ {id:'oto',parent:'unit',group:'unit',x:-.43,y:.73,icon:'circuit',label:'Ototronik',tip:'Menghubungkan sistem mekanis kendaraan dengan elektronika.',copy:'Ototronik jadi bekal awal untuk memahami cara sistem mekanis, kelistrikan, dan kendali saling memengaruhi.',proof:['Menempuh pendidikan SMK Ototronik sebelum melanjutkan ke Politeknik Astra.']},
+ {id:'quester',parent:'unit',group:'unit',x:-.70,y:.62,icon:'map',label:'Pengalaman Site',tip:'Melihat langsung bagaimana unit dirawat di lingkungan kerja.',copy:'Pengalaman di site memberi konteks pada pemeliharaan unit yang dipakai dalam operasi sehari-hari.',proof:['Magang sepuluh bulan di UT site Muara Lawa dengan fokus pada light dump truck UD Trucks Quester.']},
+ {id:'dump',parent:'unit',group:'unit',x:-.72,y:.16,icon:'truck',label:'Small Dump Truck',tip:'Mengenal sistem, kondisi, dan pemeliharaan dump truck.',copy:'Cabang yang berangkat dari pengalaman dengan UD Trucks Quester di site, lalu mengarah ke pembacaan kondisi unit dan diagnosis gangguan.',proof:['Unit fokus selama magang: light dump truck UD Trucks Quester.']},
+ {id:'predictive',parent:'dump',group:'unit',x:-.94,y:.08,icon:'radio',label:'Perawatan prediktif',tip:'Membaca perubahan kondisi unit sebelum gejala berkembang.',copy:'Melihat tren data kondisi untuk menentukan kapan unit perlu diperiksa. Cabang ini menandai kemampuan membaca indikasi, bukan klaim bahwa sistem prediksi sudah dipasang di unit.'},
+ {id:'troubleshooting',parent:'dump',group:'unit',x:-.91,y:.36,icon:'wrench',label:'Trouble Shooting',locked:true,tip:'Belum terbuka: menelusuri gangguan sampai ke akar masalah.',copy:'Arah pengembangan untuk menguji dugaan penyebab gangguan secara sistematis, dari gejala sampai verifikasi pada unit.'},
+
+ {id:'tele',group:'tele',x:0,y:-.34,icon:'radio',label:'Telematika',tip:'Mengikuti perjalanan data dari perangkat sampai ke pengguna.',copy:'Telematika menghubungkan apa yang dibaca perangkat dengan informasi yang bisa dipakai untuk mengambil keputusan.',proof:['PALD dan FloodGuard Village mengirim pembacaan lapangan melalui LoRa ke gateway.'],arc:'pald'},
+ {id:'iot',parent:'tele',group:'tele',x:-.24,y:-.58,icon:'circuit',label:'IoT Alat Berat',tip:'Menghubungkan pembacaan sensor dan perangkat dengan kebutuhan unit.',copy:'Cabang ini mengarah ke perangkat yang membaca kondisi unit dan mengirimkannya ke tempat data bisa dipakai. Di DIGVISION, penerapannya berupa konsep pengiriman angka muatan dari hauler ke kabin loader.',proof:['DIGVISION: rancangan alur komunikasi payload hauler ke layar kabin loader melalui LoRa.'],arc:'digvision'},
+ {id:'lora',parent:'iot',group:'tele',x:-.38,y:-.81,icon:'radio',label:'LoRa',tip:'Mengirimkan data sensor dari node nirkabel ke gateway.',copy:'Di PALD dan FloodGuard Village, LoRa menghubungkan node lapangan dengan gateway. DIGVISION mengusulkan pemakaian radio yang sama untuk jalur data muatan.',proof:['PALD: tiga node ESP32 mengirim payload LoRa ke gateway ESP32-S3.'],arc:'pald'},
+ {id:'data',parent:'tele',group:'tele',x:.14,y:-.61,icon:'map',label:'Alur Data',tip:'Menelusuri asal, bentuk, jalur, dan tujuan sebuah data.',copy:'Data mentah perlu diterjemahkan menjadi informasi yang bisa dipakai. Fokusnya ada pada format pesan, cara diproses, dan tujuan akhirnya.',proof:['Jam Plus Guild: pesan WhatsApp bebas diurai menjadi data quest terstruktur di spreadsheet.','Dorm Monitor: titik kerusakan di peta lantai menjadi bagian dari data laporan.'],arc:'jamplusguild'},
+ {id:'automation',parent:'data',group:'tele',x:.22,y:-.88,icon:'circuit',label:'Automation',locked:true,tip:'Belum terbuka: merangkai alur data menjadi proses otomatis yang andal.',copy:'Arah pengembangan untuk menghubungkan pemicu, pemeriksaan input, tindakan, dan penanganan gagal sebagai satu alur otomatis.'},
+ {id:'llm',parent:'tele',group:'tele',x:.39,y:-.74,icon:'circuit',label:'LLM',locked:true,tip:'Belum terbuka: mendalami kemampuan dan batas model bahasa.',copy:'Arah pengembangan untuk memahami cara model bahasa membaca konteks dan menghasilkan keluaran yang bisa diperiksa.'},
+
+ {id:'write',group:'write',x:.30,y:.06,icon:'quill',label:'Kepenulisan',tip:'Mengolah ide jadi cerita, artikel, jurnal, atau laporan.',copy:'Empat bentuk tulisan dengan tujuan berbeda: membangun cerita, menjelaskan gagasan, menata rujukan, dan mencatat pekerjaan.'},
+ {id:'serial',parent:'write',group:'write',x:.53,y:-.24,icon:'book',label:'Fiksi Serial',tip:'Membangun cerita yang berlanjut antarbagian tanpa kehilangan arah.',copy:'Fiksi serial melatihku menjaga kesinambungan tokoh, konflik, dan dunia cerita dari satu adegan atau episode ke berikutnya.',proof:['Draft Season 1 Echoes of The Forgotten Lineage disusun sebagai rangkaian adegan.'],arc:'echoes'},
+ {id:'light-novel',parent:'serial',group:'write',x:.66,y:-.59,icon:'book',label:'Light Novel',tip:'Mengolah adegan, dialog, dan ritme baca dalam cerita panjang.',copy:'Cabang untuk menulis fiksi panjang dengan adegan yang bergerak, dialog yang mudah diikuti, dan momentum antarbab. Echoes of The Forgotten Lineage jadi tempat mengasah unsur-unsur itu.',arc:'echoes'},
+ {id:'short-story',parent:'serial',group:'write',x:.80,y:-.42,icon:'quill',label:'Cerpen',tip:'Memadatkan tokoh dan konflik ke dalam satu cerita singkat.',copy:'Cerpen melatih pemilihan adegan: sedikit ruang, satu konflik yang terarah, dan penutup yang punya efek.'},
+ {id:'world',parent:'serial',group:'write',x:.90,y:-.22,icon:'compass',label:'World building',tip:'Merancang dunia cerita dengan aturan yang tetap konsisten.',copy:'Di Echoes of The Forgotten Lineage, aku membangun latar fantasi lewat hubungan antartokoh dan aturan dunianya.',proof:['Naskah dalam penulisan: Echoes of The Forgotten Lineage.'],arc:'echoes'},
+ {id:'game-writing',parent:'serial',group:'write',x:.94,y:.02,icon:'book',label:'Narasi Interaktif',locked:true,tip:'Belum terbuka: merancang cerita yang berubah sesuai pilihan pembaca.',copy:'Arah eksplorasi antara novel dan permainan: pilihan mengubah jalan cerita, tetapi konsekuensinya tetap konsisten.'},
+ {id:'article',parent:'write',group:'write',x:.42,y:.37,icon:'page',label:'Artikel',tip:'Menjelaskan satu gagasan utama untuk pembaca tertentu.',copy:'Artikel melatih cara memilih sudut pandang, menyusun argumen, dan menjelaskan gagasan tanpa menenggelamkan pembaca dalam detail.'},
+ {id:'journal',parent:'write',group:'write',x:.65,y:.21,icon:'book',label:'Jurnal',tip:'Menata pertanyaan, sumber bacaan, dan hasil telaah.',copy:'Cabang untuk membuat tulisan yang bisa ditelusuri kembali ke pertanyaan dan sumbernya, baik sebagai telaah literatur maupun tulisan ilmiah.'},
+ {id:'journal-science',parent:'journal',group:'write',x:.74,y:.59,icon:'page',label:'Jurnal Ilmiah',locked:true,tip:'Belum terbuka: menulis naskah ilmiah dengan metode dan data yang jelas.',copy:'Arah pengembangan untuk menyajikan metode, hasil, dan pembahasan yang dapat diperiksa pembaca.'},
+ {id:'journal-literature',parent:'journal',group:'write',x:.88,y:.37,icon:'book',label:'Jurnal Literatur',tip:'Membandingkan dan menyintesis temuan dari beberapa sumber.',copy:'Telaah literatur membantu memilah rujukan, menilai kesesuaian temuan, serta melihat bagian yang belum terjawab.'},
+ {id:'report',parent:'write',group:'write',x:.34,y:.68,icon:'page',label:'Laporan',tip:'Mendokumentasikan proses, hasil, dan batas pekerjaan.',copy:'Laporan teknis menghubungkan tujuan, workflow, dan hasil supaya pekerjaan bisa dipahami oleh orang yang tidak ikut mengerjakannya.',proof:['PortaClean: menulis bagian teknis proposal dan laporan tim sebagai copy writer.'],arc:'portaclean'},
+
+ {id:'team',group:'team',x:0,y:.49,icon:'star',label:'Kolaborasi',name:'Kolaborasi tim',tip:'Mengembangkan dan membawa sebuah proyek ke kompetisi bersama tim.',copy:'Hasil tim dicatat sebagai hasil bersama, bukan klaim bahwa seluruh aspek DIGVISION dikerjakan sendiri.',proof:['Best Finalist Idea Track bersama tim DIGVISION ASTRATECH di Astranauts 2026.'],arc:'digvision'},
+ {id:'compete',parent:'team',group:'team',x:-.22,y:.85,icon:'compass',label:'Kompetisi',name:'Pengalaman kompetisi',tip:'Membawa karya tim ke panggung Astranauts.',copy:'Cabang ini menandai pencapaian kompetisi, terpisah dari entri proyek yang membahas karyanya.',proof:['Best Finalist Idea Track, Astranauts 2026.'],arc:'astranauts'}
 ];
 const groups={core:['#eed0a0','#79613a','Inti'],unit:['#ebbd80','#68543d','Lapangan'],tele:['#9cd7d8','#34575e','Telematika'],write:['#d8b7e3','#59445e','Penulisan'],team:['#d4b397','#675346','Kolaborasi']};
-/* Explorer for the skill constellations. This fragment runs in atlas.js' closure, after `skills` and `groups`. */
-const possibleSkills=[
- {id:'edge-ai',parent:'data',group:'tele',x:.73,y:-.67,icon:'star',label:'Edge AI',short:'Edge AI',name:'Edge AI di unit',tip:'Bintang padam: kemungkinan lanjutan dari alur data.',copy:'Dari membaca data ke mencoba model AI di perangkat pada unit. Ini arah belajar yang mungkin, bukan proyek atau capaian yang sudah diraih.'},
- {id:'predictive',parent:'oto',group:'unit',x:-.98,y:.18,icon:'star',label:'Perawatan prediktif',short:'Prediktif',name:'Perawatan prediktif',tip:'Bintang padam: kemungkinan lanjutan dari ototronik.',copy:'Menjelajahi apakah perubahan pada data kondisi unit bisa memberi petunjuk sebelum komponen bermasalah. Cabang ini belum terbuka.'},
- {id:'game-writing',parent:'serial',group:'write',x:.32,y:.95,icon:'star',label:'Narasi interaktif',short:'Interaktif',name:'Narasi interaktif',tip:'Bintang padam: kemungkinan lanjutan dari fiksi serial.',copy:'Mencoba menulis kisah yang jalannya berubah karena pilihan pemain. Ini kemungkinan eksplorasi antara novel dan permainan, bukan karya yang sudah selesai.'}
-].map(s=>({...s,locked:true}));
-const chartSkills=[...skills,...possibleSkills],specById=new Map(chartSkills.map(s=>[s.id,s]));
+
+/* Explorer for the hierarchy defined in skill-spec.js, within atlas.js' closure. */
+const specById=new Map(skills.map(s=>[s.id,s])),parentId=s=>s.id==='system'?null:s.parent||'system';
+const childrenById=new Map(skills.map(s=>[s.id,[]]));
+for(const s of skills){const p=parentId(s);if(p)childrenById.get(p).push(s)}
+const compactPoints={auto:[-.57,.07],tele:[0,-.53],write:[.57,.07],team:[0,.54]};
 const map=$('#skill-map'),nodeWrap=$('#nodes'),routes=$('#routes'),starfield=$('#skill-stars'),tip=$('#skill-tip'),dialog=$('#skill-detail');
 let angle=0,geometryState=null,frame=0,activeNode=null,tipOwner=null,selected='',goTo='',drag=null,blockClickUntil=0;
 const TAU=Math.PI*2,step=TAU/12, clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const dimStar='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 2.4 9.5L28 16l-9.6 3.1L16 30l-2.9-10.9L4 16l9.1-3.6Z" fill="#303642" stroke="#abb0bc" stroke-width="1.25"/><path d="M16 9v14m-6-7h12" fill="none" stroke="#737c8e" stroke-width=".9"/></svg>';
-nodeWrap.innerHTML=chartSkills.map((s,i)=>`<button type="button" class="skill-node ${s.locked?'asleep':s.id==='system'?'hub':s.parent?'leaf':'inner'}" data-node="${s.id}" ${s.locked?'data-locked="true"':''} aria-label="${s.name}${s.locked?', minat lanjutan, belum terbuka':''}" aria-haspopup="dialog" style="--node:${groups[s.group][0]};--inner:${groups[s.group][1]};--node-delay:${(Math.hypot(s.x,s.y)*.8).toFixed(2)}s;--float-dur:${(3.9+(i%5)*.45).toFixed(2)}s"><span class="orb">${s.locked?dimStar:icon(s.icon)}</span><span class="orb-label" aria-hidden="true">${s.label}</span></button>`).join('');
+nodeWrap.innerHTML=skills.map((s,i)=>`<button type="button" class="skill-node ${s.locked?'asleep':s.id==='system'?'hub':s.parent?'leaf':'inner'}" data-node="${s.id}" ${s.locked?'data-locked="true"':''} aria-label="${s.label}${s.locked?', minat lanjutan, belum terbuka':''}" aria-haspopup="dialog" style="--node:${groups[s.group][0]};--inner:${groups[s.group][1]};--node-delay:${(Math.hypot(s.x,s.y)*.8).toFixed(2)}s;--float-dur:${(3.9+(i%5)*.45).toFixed(2)}s"><span class="orb">${s.locked?dimStar:icon(s.icon)}</span><span class="orb-label" aria-hidden="true">${s.label}</span></button>`).join('');
 const buttons=[...nodeWrap.querySelectorAll('.skill-node')],buttonById=new Map(buttons.map(b=>[b.dataset.node,b]));
 const mk=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
-const linkGroup=mk('g'),dialPlate=mk('g'),engraving=mk('g',{'class':'dial-engraving'});routes.replaceChildren(dialPlate,linkGroup);
-const links=chartSkills.filter(s=>s.id!=='system').map(s=>{const g=mk('g',{'data-line':s.group,stroke:s.locked?'#9995a0':groups[s.group][0],opacity:s.locked?.62:.76,fill:'none'});g.style.setProperty('--link-delay',(Math.hypot(s.x,s.y)*.8+.18).toFixed(2)+'s');const line=mk('line',{'stroke-width':s.locked?1:1.45});if(s.locked)line.setAttribute('stroke-dasharray','2 5');const joint=mk('path',{d:'M0 -2.5 2.5 0 0 2.5 -2.5 0Z',fill:'#2b2a31','stroke-width':.9});g.append(line);if(!s.locked)g.append(joint);linkGroup.append(g);return {g,line,joint,s,parent:s.parent||'system'}});
+const linkGroup=mk('g'),dialPlate=mk('g'),engraving=mk('g',{'class':'dial-engraving'});
+const signalLayer=mk('g',{'class':'dial-signals'}),wakeOrigin=mk('g');
+const wakeRings=[mk('ellipse',{'class':'dial-wake'}),mk('ellipse',{'class':'dial-wake echo'})];
+wakeOrigin.append(...wakeRings);signalLayer.append(wakeOrigin);routes.replaceChildren(dialPlate,linkGroup,signalLayer);
+
+// Launch each branch after its parent, with a slight clockwise stagger from north.
+const signalCycle=8.8,signalHop=signalCycle*.09,signalStarts={tele:.78,write:.90,team:1.02,unit:1.14};
+signalLayer.style.setProperty('--signal-cycle',`${signalCycle}s`);
+function makeSignal(s){
+ if(s.locked)return null;
+ const carrier=mk('g',{'data-signal-to':s.id,color:groups[s.group][0]});
+ let hops=0;for(let p=s.parent;p;p=specById.get(p).parent)hops++;
+ carrier.style.setProperty('--signal-delay',`${(signalStarts[s.group]+hops*signalHop).toFixed(3)}s`);
+ const aim=mk('g'),spark=mk('g',{'class':'dial-spark'}),tail=mk('path',{'class':'spark-tail'}),streak=mk('path',{'class':'spark-streak'});
+ spark.append(tail,streak,mk('path',{'class':'spark-head',d:'M-4 0 0 -2.7 4 0 0 2.7Z'}));aim.append(spark);
+ const impact=mk('g'),flare=mk('circle',{'class':'dial-arrival',r:12});impact.append(flare);
+ carrier.append(aim,impact);signalLayer.append(carrier);
+ return {carrier,aim,spark,tail,streak,impact};
+}
+function positionSignal(signal,x,y,a,b){
+ const dx=a-x,dy=b-y,distance=Math.hypot(dx,dy),tail=clamp(distance*.26,12,66);
+ signal.aim.setAttribute('transform',`translate(${x} ${y}) rotate(${Math.atan2(dy,dx)*180/Math.PI})`);
+ signal.spark.style.setProperty('--signal-travel',`${distance}px`);
+ signal.tail.setAttribute('d',`M${-tail} 0 L-5 -3.6 3 0 -5 3.6Z`);
+ signal.streak.setAttribute('d',`M${-tail*.68} 0 L-5 -1.1 1 0 -5 1.1Z`);
+ signal.impact.setAttribute('transform',`translate(${a} ${b})`);
+}
+const links=skills.filter(s=>parentId(s)).map(s=>{const parent=parentId(s),g=mk('g',{'data-line':s.group,stroke:s.locked?'#9995a0':groups[s.group][0],opacity:s.locked?.62:.76,fill:'none'});g.style.setProperty('--link-delay',(Math.hypot(s.x,s.y)*.8+.18).toFixed(2)+'s');const line=mk('line',{'data-route-from':parent,'data-route-to':s.id,'stroke-width':s.locked?1:1.45});if(s.locked)line.setAttribute('stroke-dasharray','2 5');const joint=mk('path',{d:'M0 -2.5 2.5 0 0 2.5 -2.5 0Z',fill:'#2b2a31','stroke-width':.9});g.append(line);if(!s.locked)g.append(joint);linkGroup.append(g);return {g,line,joint,s,parent,signal:makeSignal(s)}});
 function populateStars(){starfield.setAttribute('viewBox','0 0 1000 600');starfield.setAttribute('preserveAspectRatio','none');let seed=63827;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);for(let j=0;j<6;j++){const layer=mk('g',{'class':'skylet-drift'});layer.style.cssText=`--dx:${j%2?27:-23}px;--dy:${j%3===0?-13:12}px;--period:${8+j*1.7}s;--phase:-${j*2.67+1}s`;const glow=mk('g',{'class':'skylet-glow',fill:['#c7d4e1','#dbcc9e','#a2afcc'][j%3]});glow.style.cssText=`--period:${3+j*.77}s;--phase:-${j*1.19}s`;for(let k=0;k<45;k++){const x=random()*1040-20,y=random()*620-10,r=k%8===0?1.4:.5+random()*.55;glow.append(mk('circle',{cx:x,cy:y,r}));if(k%19===0)glow.append(mk('path',{d:`M${x-2.7},${y}h5.4m-2.7,-2.6v5.2`,fill:'none',stroke:'currentColor','stroke-width':.6,color:'#d5c8ab'}))}layer.append(glow);starfield.append(layer)}}
 populateStars();
-function makeDial(g){const {cx,cy,rx,ry}=g;const base=mk('g',{transform:`translate(${cx} ${cy})`});const ringLayers=[];
- for(const [r,col,dash] of [[.20,'#796c58',''],[.45,'#5f5759',''],[.54,'#6e6158','2 6'],[.83,'#635b60',''],[1.045,'#95816a',''],[1.074,'#726354','2 4']]){const e=mk('ellipse',{cx:0,cy:0,rx:rx*r,ry:ry*r,fill:'none',stroke:col,'stroke-width':r>1?.9:.65});if(dash)e.setAttribute('stroke-dasharray',dash);base.append(e);ringLayers.push({level:r,el:e,dash:!!dash})}
- // Tapak rotasi tiap lingkaran. Lingkaran berbusur dan yang merayap memutar lewat CSS sendiri.
+function makeDial(g){const {cx,cy,rx,ry}=g;const base=mk('g',{transform:`translate(${cx} ${cy})`});
+ wakeOrigin.setAttribute('transform',`translate(${cx} ${cy})`);
+ for(const ring of wakeRings){ring.setAttribute('rx',rx*.37);ring.setAttribute('ry',ry*.37)}
+ for(const [r,col,dash] of [[.20,'#796c58',''],[.45,'#5f5759',''],[.54,'#6e6158','2 6'],[.83,'#635b60',''],[1.045,'#95816a',''],[1.074,'#726354','2 4']]){const e=mk('ellipse',{cx:0,cy:0,rx:rx*r,ry:ry*r,fill:'none',stroke:col,'stroke-width':r>1?.9:.65});if(dash)e.setAttribute('stroke-dasharray',dash);base.append(e)}
+ // Normalize each ellipse to one 100-unit dash cycle. Move the stroke, not the track.
  const arcLevels=[[.20,4.6,1],[.45,7.4,-1],[.83,9.8,1],[1.045,12.6,-1],[1.074,16,1]];
  for(const [level,dur,dir] of arcLevels){
-  const a=mk('g',{'class':'ring-arc','data-level':level});a.style.setProperty('--ring-dur',dur+'s');a.style.setProperty('--ring-dir',dir);
-  const perim=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))*(level>.5?1:1.15);
-  a.append(mk('ellipse',{cx:0,cy:0,rx:rx*level,ry:ry*level,fill:'none',stroke:'#e9cf9b','stroke-width':level>1?1.3:1.05,'stroke-linecap':'round','stroke-dasharray':`${(perim*.12).toFixed(1)} ${perim.toFixed(1)}`,opacity:.85}));
+  const a=mk('ellipse',{'class':'ring-arc','data-level':level,cx:0,cy:0,rx:rx*level,ry:ry*level,pathLength:100,fill:'none',stroke:'#e9cf9b','stroke-width':level>1?1.3:1.05,'stroke-linecap':'round','stroke-dasharray':'12 88'});a.style.setProperty('--ring-dur',dur+'s');a.style.setProperty('--ring-dir',dir);
   base.append(a)}
  for(const [level,dur,dir] of [[.54,26,1],[1.074,34,-1]]){
   const c=mk('ellipse',{'class':'ring-crawl',cx:0,cy:0,rx:rx*level,ry:ry*level,fill:'none',stroke:'#b39a72','stroke-width':.8,'stroke-dasharray':'2 6',opacity:.75});
   c.style.setProperty('--ring-dur',dur+'s');c.style.setProperty('--ring-dir',dir);base.append(c)}
  const scale=mk('g',{transform:`scale(${rx} ${ry})`});engraving.replaceChildren();let minor='',major='',pips='';for(let n=0;n<96;n++){let a=n*TAU/96,co=Math.cos(a),si=Math.sin(a),r=n%8===0?.975:n%2===0?1.009:1.025;let v=`M${(co*r).toFixed(5)} ${(si*r).toFixed(5)}L${(co*1.041).toFixed(5)} ${(si*1.041).toFixed(5)}`;if(n%8===0)major+=v;else minor+=v;if(n%12===0){pips+=`M${(co*.22).toFixed(5)} ${(si*.22).toFixed(5)}L${(co*.82).toFixed(5)} ${(si*.82).toFixed(5)}`}}
  for(const [d,c,sw] of [[minor,'#8a7a65',.8],[major,'#cfb17e',1.3],[pips,'#675d57',.65]])engraving.append(mk('path',{d,fill:'none',stroke:c,'stroke-width':sw,'vector-effect':'non-scaling-stroke'}));scale.append(engraving);base.append(scale);dialPlate.replaceChildren(base)}
-function measure(){const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;const small=w<665,cx=w*.5,cy=h*.49,rx=Math.min((w-(small?69:128))*.5,h*.92),ry=Math.min((h-(small?104:170))*.5,rx*(small?1.76:1.1));geometryState={w,h,cx,cy,rx:Math.max(1,rx),ry:Math.max(1,ry),small};routes.setAttribute('viewBox',`0 0 ${w} ${h}`);map.style.setProperty('--cx',`${cx}px`);map.style.setProperty('--cy',`${cy}px`);map.style.setProperty('--rx',`${geometryState.rx}px`);map.style.setProperty('--ry',`${geometryState.ry}px`);buttons.forEach((b,i)=>{b.querySelector('.orb-label').textContent=small?chartSkills[i].short:chartSkills[i].label});geometryState.labelMetrics=buttons.map(b=>({width:b.lastElementChild.offsetWidth,height:b.lastElementChild.offsetHeight,orb:b.firstElementChild.offsetWidth}));makeDial(geometryState);draw()}
+function measure(){
+ const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;
+ const small=w<665,compact=w<1100,cx=w*.5,cy=h*.49,rx=Math.min((w-(small?69:128))*.5,h*.92),ry=Math.min((h-(small?104:170))*.5,rx*(small?1.76:1.1));
+ if(geometryState?.compact!==compact){
+  buttons.forEach((b,i)=>{b.hidden=compact&&!!skills[i].parent});
+  for(const {s,g,signal} of links){const hidden=compact&&!!s.parent;g.toggleAttribute('hidden',hidden);if(signal)signal.carrier.toggleAttribute('hidden',hidden)}
+  $('.dial-reading p').textContent=compact?'Ketuk cabang utama, lalu pilih skill di panel detail':'Ketuk skill untuk deskripsi lanjutan';
+  $('.dial-reading small').hidden=compact;
+  if(tipOwner?.hidden)hideTip();
+ }
+ geometryState={w,h,cx,cy,rx:Math.max(1,rx),ry:Math.max(1,ry),compact};routes.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ for(const k of ['cx','cy','rx','ry'])map.style.setProperty(`--${k}`,`${geometryState[k]}px`);
+ geometryState.labelMetrics=buttons.map(b=>({width:b.lastElementChild.offsetWidth,height:b.lastElementChild.offsetHeight,orb:b.firstElementChild.offsetWidth}));makeDial(geometryState);draw();
+}
 /* Place labels after the orbital projection. A different rotation must not draw a label through a neighboring star or a compass point. */
 function arrangeLabels(points){
  const {w,h,cx,cy}=geometryState,g=geometryState,mr=map.getBoundingClientRect(),plane=map.querySelector('.dial-plane').getBoundingClientRect(),dy=plane.top-mr.top;
  const box=(l,t,width,height)=>({l,t,r:l+width,b:t+height}), padded=(r,n)=>({l:r.l-n,t:r.t-n,r:r.r+n,b:r.b+n});
- const blocked=chartSkills.map((s,i)=>{const [x,y]=points.get(s.id),r=g.labelMetrics[i].orb/2+1;return box(x-r,y-r,r*2,r*2)});
+ const blocked=[];skills.forEach((s,i)=>{if(buttons[i].hidden)return;const [x,y]=points.get(s.id),r=g.labelMetrics[i].orb/2+3;blocked.push(box(x-r,y-r,r*2,r*2))});
  for(const e of map.querySelectorAll('.bearing')){const r=e.getBoundingClientRect();blocked.push(padded(box(r.left-mr.left,r.top-mr.top-dy,r.width,r.height),3))}
  const area=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
  // Stable priority: the hub and known skills take precedence over the possible branches.
- chartSkills.forEach((s,i)=>{const [x,y]=points.get(s.id),m=g.labelMetrics[i],lr=m.width/2,R=m.orb/2+(s.locked?4:6),hh=m.height,side=x>cx?-1:1;
+ skills.forEach((s,i)=>{if(buttons[i].hidden)return;const [x,y]=points.get(s.id),m=g.labelMetrics[i],lr=m.width/2,R=m.orb/2+(s.locked?5:7),hh=m.height,side=x>cx?-1:1;
  const candidates=[[0,R],[0,-R-hh],[side*(R+lr),-hh/2],[-side*(R+lr),-hh/2],[side*(lr*.7),R],[-side*(lr*.7),R],[side*(lr*.7),-R-hh],[-side*(lr*.7),-R-hh],[0,R+hh],[0,-R-2*hh]];
  let best=null;for(let j=0;j<candidates.length;j++){const [ox,oy]=candidates[j],l=clamp(x+ox-lr,3,Math.max(3,w-3-m.width)),t=clamp(y+oy,5,Math.max(5,h-5-hh)),r=box(l,t,m.width,hh);let overlap=0;for(const other of blocked)overlap+=area(r,other);const cost=100*overlap+j*.15+Math.abs(l-(x+ox-lr))*.01;if(!best||cost<best.cost)best={l,t,r,cost};if(cost===0)break}
  const el=buttons[i].lastElementChild;el.style.setProperty('--lab-x',(best.l+lr-x).toFixed(2)+'px');el.style.setProperty('--lab-y',(best.t-y).toFixed(2)+'px');blocked.push(padded(best.r,.8))});
 }
-function draw(){if(!geometryState)return;const {cx,cy,rx,ry}=geometryState,c=Math.cos(angle),sn=Math.sin(angle),points=new Map();chartSkills.forEach((s,i)=>{const x=cx+rx*(s.x*c-s.y*sn),y=cy+ry*(s.x*sn+s.y*c);points.set(s.id,[x,y]);const b=buttons[i];b.style.left=x.toFixed(2)+'px';b.style.top=y.toFixed(2)+'px'});for(const e of links){const [a,b]=points.get(e.s.id),[x,y]=points.get(e.parent);e.line.setAttribute('x1',x);e.line.setAttribute('y1',y);e.line.setAttribute('x2',a);e.line.setAttribute('y2',b);e.joint.setAttribute('transform',`translate(${(a+x)/2} ${(b+y)/2})`)}arrangeLabels(points);const deg=angle*180/Math.PI;engraving.setAttribute('transform',`rotate(${deg})`);map.dataset.angle=deg.toFixed(3);if(tipOwner)placeTip(tipOwner)}
+function draw(){if(!geometryState)return;const {cx,cy,rx,ry,compact}=geometryState,c=Math.cos(angle),sn=Math.sin(angle),points=new Map();skills.forEach((s,i)=>{const [u,v]=(compact&&compactPoints[s.id])||[s.x,s.y],x=cx+rx*(u*c-v*sn),y=cy+ry*(u*sn+v*c);points.set(s.id,[x,y]);const b=buttons[i];b.style.left=x.toFixed(2)+'px';b.style.top=y.toFixed(2)+'px'});for(const e of links){const [a,b]=points.get(e.s.id),[x,y]=points.get(e.parent);e.line.setAttribute('x1',x);e.line.setAttribute('y1',y);e.line.setAttribute('x2',a);e.line.setAttribute('y2',b);e.joint.setAttribute('transform',`translate(${(a+x)/2} ${(b+y)/2})`);if(e.signal)positionSignal(e.signal,x,y,a,b)}arrangeLabels(points);const deg=angle*180/Math.PI;engraving.setAttribute('transform',`rotate(${deg})`);map.dataset.angle=deg.toFixed(3);if(tipOwner)placeTip(tipOwner)}
 function queueDraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
 function turnTo(next){angle=Math.atan2(Math.sin(next),Math.cos(next));hideTip();queueDraw()}
-function accent(group){for(const e of links)e.g.setAttribute('opacity',group?(e.s.group===group?'1':'.38'):(e.s.locked?'.62':'.76'))}
+function accent(group){for(const e of links){const dim=group&&e.s.group!==group;e.g.setAttribute('opacity',group?(dim?'.38':'1'):(e.s.locked?'.62':'.76'));if(e.signal)e.signal.carrier.setAttribute('opacity',dim?'.24':'1')}}
 function placeTip(btn){const mr=map.getBoundingClientRect(),r=btn.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.left-mr.left+(r.width-tw)/2,y=r.top-mr.top-th-7;if(y<3)y=r.bottom-mr.top+12;tip.style.left=clamp(x,5,Math.max(5,mr.width-tw-5))+'px';tip.style.top=clamp(y,3,Math.max(3,mr.height-th-3))+'px'}
-function showTip(btn,s){if(dialog.open||drag?.moved)return;if(tipOwner&&tipOwner!==btn)tipOwner.removeAttribute('aria-describedby');tipOwner=btn;tip.textContent=s.tip;tip.hidden=false;btn.setAttribute('aria-describedby','skill-tip');placeTip(btn);accent(s.group)}
-function hideTip(){if(tipOwner)tipOwner.removeAttribute('aria-describedby');tipOwner=null;tip.hidden=true;accent(specById.get(selected)?.group)}
-function openSkill(btn,s){hideTip();activeNode=btn;selected=s.id;buttons.forEach(b=>b.classList.toggle('selected',b===btn));accent(s.group);$('#detail-tag').textContent=s.locked?'Minat lanjutan / Belum terbuka':`Simpul / ${groups[s.group][2]}`;$('#detail-name').textContent=s.name;$('#detail-copy').textContent=s.copy;$('#detail-icon').setAttribute('href',`#i-${s.icon}`);const proof=$('#detail-proof'),title=dialog.querySelector('h4');title.textContent=s.locked?'Cabang asal':'Pencapaian & bukti';const rows=s.locked?[specById.get(s.parent).name]:s.proof;proof.replaceChildren(...rows.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));const link=$('#detail-link');link.hidden=!s.arc;if(s.arc){link.href=`#arc-${s.arc}`;link.textContent=`Lihat ${stories.find(e=>e.id===s.arc).title} di katalog ↑`}else link.removeAttribute('href');dialog.showModal();$('#close-detail').focus({preventScroll:true})}
-for(const [i,b] of buttons.entries()){const s=chartSkills[i];b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(b,s)});b.addEventListener('pointerleave',()=>{if(tipOwner===b)hideTip()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))showTip(b,s)});b.addEventListener('blur',()=>{if(tipOwner===b)hideTip()});b.addEventListener('click',()=>openSkill(b,s))}
-$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});$('#detail-link').addEventListener('click',e=>{e.preventDefault();goTo=e.currentTarget.hash;dialog.close()});dialog.addEventListener('close',()=>{if(goTo){const dest=$(goTo);location.hash=goTo;goTo='';dest.focus({preventScroll:true})}else if(activeNode){activeNode.focus({preventScroll:true});hideTip()}});
+function showTip(btn,s){if(dialog.open||drag?.moved)return;if(tipOwner&&tipOwner!==btn)tipOwner.removeAttribute('aria-describedby');tipOwner=btn;tip.textContent=s.tip;tip.hidden=false;btn.setAttribute('aria-describedby','skill-tip');placeTip(btn);accent(s.id==='system'?'':s.group)}
+function hideTip(){if(tipOwner)tipOwner.removeAttribute('aria-describedby');tipOwner=null;tip.hidden=true;accent(selected==='system'?'':specById.get(selected)?.group)}
+const detailName=$('#detail-name'),detailParent=$('#detail-parent'),detailChildren=$('#detail-children');
+function renderSkill(s){
+ selected=s.id;buttons.forEach(b=>b.classList.toggle('selected',b.dataset.node===selected));accent(s.group==='core'?'':s.group);
+ const tag=$('#detail-tag'),showTag=s.locked||!['core','unit'].includes(s.group);
+ tag.hidden=!showTag;tag.textContent=!showTag?'':s.locked?'Minat lanjutan / Belum terbuka':`Simpul / ${groups[s.group][2]}`;
+ detailName.textContent=s.name||s.label;$('#detail-copy').textContent=s.copy;$('#detail-icon').setAttribute('href',`#i-${s.icon}`);
+ const parent=specById.get(parentId(s)),proof=$('#detail-proof'),title=$('#detail-proof-title'),rows=s.locked?[parent.label]:(s.proof||[]);
+ title.textContent=s.locked?'Cabang asal':'Pencapaian & bukti';title.hidden=proof.hidden=!rows.length;
+ proof.replaceChildren(...rows.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ const link=$('#detail-link');link.hidden=!s.arc;if(s.arc){link.href=`#arc-${s.arc}`;link.textContent=`Lihat ${stories.find(e=>e.id===s.arc).title} di katalog ↑`}else link.removeAttribute('href');
+ detailParent.hidden=!parent;detailParent.dataset.detailTo=parent?.id||'';detailParent.textContent=parent?`‹ Kembali ke ${parent.label}`:'';
+ const children=childrenById.get(s.id);$('#detail-children-title').hidden=detailChildren.hidden=!children.length;
+ detailChildren.replaceChildren(...children.map(child=>{
+  const li=document.createElement('li'),b=document.createElement('button'),label=document.createElement('span'),hint=document.createElement('small');
+  b.type='button';b.dataset.detailTo=child.id;b.style.setProperty('--detail-node',groups[child.group][0]);label.textContent=child.label;
+  hint.textContent=child.locked?'Belum terbuka':'›';if(!child.locked)hint.setAttribute('aria-hidden','true');b.append(label,hint);li.append(b);return li;
+ }));
+ dialog.scrollTop=0;
+}
+function openSkill(btn,s){hideTip();activeNode=btn;renderSkill(s);dialog.showModal();$('#close-detail').focus({preventScroll:true})}
+for(const [i,b] of buttons.entries()){const s=skills[i];b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(b,s)});b.addEventListener('pointerleave',()=>{if(tipOwner===b)hideTip()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))showTip(b,s)});b.addEventListener('blur',()=>{if(tipOwner===b)hideTip()});b.addEventListener('click',()=>openSkill(b,s))}
+$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{const nav=e.target.closest('[data-detail-to]');if(nav){const next=specById.get(nav.dataset.detailTo);if(next){renderSkill(next);detailName.focus({preventScroll:true})}return}if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});$('#detail-link').addEventListener('click',e=>{e.preventDefault();goTo=e.currentTarget.hash;dialog.close()});dialog.addEventListener('close',()=>{if(goTo){const dest=$(goTo);location.hash=goTo;goTo='';dest.focus({preventScroll:true})}else if(activeNode){let opener=activeNode;while(opener.hidden){opener=buttonById.get(parentId(specById.get(opener.dataset.node)))}opener.focus({preventScroll:true});hideTip()}});
 function localPointer(e){const r=map.getBoundingClientRect(),g=geometryState;const x=(e.clientX-r.left-g.cx)/g.rx,y=(e.clientY-r.top-g.cy)/g.ry;return {a:Math.atan2(y,x),dist:Math.hypot(x,y)}}
 map.addEventListener('pointerdown',e=>{if(!geometryState||!e.isPrimary||e.button!==0)return;const p=localPointer(e);drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:p.a,dist:p.dist,initial:angle,moved:false,type:e.pointerType};blockClickUntil=0});
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved){if(Math.hypot(dx,dy)<7)return;if(drag.type==='touch'&&Math.abs(dy)>Math.abs(dx)*1.25){drag=null;return}drag.moved=true;map.classList.add('is-turning');hideTip()}const p=localPointer(e);const delta=drag.dist<.17?dx/Math.max(55,geometryState.rx*.7):p.a-drag.a;angle=Math.atan2(Math.sin(drag.initial+delta),Math.cos(drag.initial+delta));queueDraw()});
@@ -495,7 +640,13 @@ function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const was=drag.moved;
 for(const t of ['pointerup','pointercancel'])window.addEventListener(t,endDrag);window.addEventListener('blur',()=>{if(drag)endDrag({pointerId:drag.id})});map.addEventListener('click',e=>{if(e.detail!==0&&performance.now()<blockClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
 map.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;e.preventDefault();turnTo(e.key==='Home'?0:angle+step*(e.key==='ArrowRight'?1:-1))});for(const b of document.querySelectorAll('[data-turn]'))b.addEventListener('click',()=>turnTo(+b.dataset.turn?angle+step*Number(b.dataset.turn):0));
 const resize=new ResizeObserver(measure);resize.observe(map);measure();document.fonts.ready.then(measure);
-if(matchMedia('(prefers-reduced-motion: no-preference)').matches){map.classList.add('dial-anim');const reveal=()=>map.classList.add('is-live');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){reveal();io.disconnect();break}}},{threshold:.25});io.observe(map);setTimeout(reveal,3500)}else reveal()}
+if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ map.classList.add('dial-anim');const reveal=()=>map.classList.add('is-live');
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(([entry])=>{const inView=entry.intersectionRatio>=.25;map.classList.toggle('signal-in-view',inView);if(inView)reveal()},{threshold:.25});
+  io.observe(map);setTimeout(reveal,3500);
+ }else{reveal();map.classList.add('signal-in-view')}
+}
 
 /* Character sheets are local, independent of the map and of the day/night cover. */
 (() => {
