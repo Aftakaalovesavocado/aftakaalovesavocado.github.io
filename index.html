@@ -330,7 +330,104 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</script></head>
+</script>
+<style>
+/* The reader's preference takes precedence over all ambient and entrance effects. */
+html[data-quiet]{scroll-behavior:auto!important}
+html[data-quiet] *,html[data-quiet] *::before,html[data-quiet] *::after,html[data-quiet] dialog::backdrop{animation:none!important;transition:none!important}
+html[data-quiet] #characters .pc-fill{transform:scaleX(1)}
+html[data-quiet] #skill-map .orb,html[data-quiet] #skill-map .orb-label,html[data-quiet] #skill-map #routes>g,html[data-quiet] #skill-map .bearing{opacity:1}
+html[data-quiet] #skill-map .ring-arc,html[data-quiet] #skill-map .ring-crawl{opacity:0}
+.motion-switch{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;padding:0;color:var(--j-ink,#f2dfbb);background:transparent;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s}
+.motion-switch:is(:focus-visible,:hover){background:color-mix(in srgb,currentColor 9%,transparent);border-color:currentColor}
+.motion-switch svg{width:19px;height:19px}
+.motion-switch[hidden],.motion-switch[aria-pressed=true] path:first-child,.motion-switch[aria-pressed=false] path:last-child{display:none}
+#profil .mast{gap:4px;align-items:center}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.top .motion-switch{margin-inline-start:auto}
+.folio-end .end-base a{transition:color .2s,text-decoration-color .2s;text-decoration-thickness:1px;text-underline-offset:.28em}
+.folio-end .end-base a:is(:focus-visible,:hover){color:#ffe6b5;text-decoration:underline}
+/* The gold trail is the same line that threads through the star chart. */
+.waypoints{display:flex;align-items:center;gap:clamp(12px,2.8vw,44px);margin-right:auto;color:var(--j-ink);font:700 clamp(13px,1vw,16px)/1.4 Poppins,sans-serif}
+.waypoints a{display:flex;align-items:center;min-height:44px;position:relative;color:inherit;text-decoration:none}
+.waypoints a:before{content:'';position:absolute;left:0;right:0;bottom:5px;background:currentColor;height:1px;transform-origin:left;transform:scaleX(0);transition:transform .3s}
+.waypoints a:after{content:'';width:5px;height:5px;position:absolute;left:0;bottom:3px;rotate:45deg;background:currentColor;opacity:0;transition:left .3s,opacity .2s}
+.waypoints a:is(:hover,:focus-visible,:active):before{transform:scaleX(1)}
+.waypoints a:is(:hover,:focus-visible,:active):after{left:calc(100% - 5px);opacity:1}
+.waypoints a:focus-visible,#profil .motion-switch:focus-visible{outline:2px solid var(--j-ink);outline-offset:2px}
+#profil .intro,#profil .contact-ledger{animation:folio-intro .62s ease-out backwards}
+#profil[data-sky=night] .intro{animation-name:folio-night}
+#profil .contact-ledger{animation-delay:.14s}
+@keyframes folio-intro{from{opacity:.58;translate:0 10px}}
+@keyframes folio-night{from{opacity:.48;translate:0 -9px}}
+.valley-air,.valley-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.valley-air i,.valley-embers i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;background:#ffe0a6;box-shadow:0 0 7px 1px #ffe0a6;opacity:0}
+.valley-air i:nth-child(3n){width:2px;height:2px}
+[data-sky=day] .valley-air i{background:#fff5cd;box-shadow:0 0 6px #fff5cd;rotate:33deg;width:3px;height:7px}
+.in-frame .valley-air i{animation:folio-drift var(--period) ease-in-out var(--offset) infinite}
+@keyframes folio-drift{0%{translate:-14px 20px;opacity:0}40%{opacity:.9}100%{translate:var(--wind) -42px;opacity:0;rotate:135deg}}
+.comet-thread{stroke:#ffda91;stroke-dasharray:7 93;fill:none;stroke-width:1.25;stroke-linecap:round;filter:drop-shadow(0 0 3px #efbb64);opacity:0}
+.in-frame[data-sky=night] .comet-thread{animation:folio-thread 9s linear infinite}
+@keyframes folio-thread{0%{stroke-dashoffset:7px;opacity:0}9%,85%{opacity:1}100%{stroke-dashoffset:-93px;opacity:0}}
+#profil .day-portrait{transition:rotate .45s,scale .45s,box-shadow .45s}
+#profil .day-portrait:is(:hover,:active){rotate:1.6deg;scale:1.018;box-shadow:0 12px 26px #23384b40}
+#profil .contact-ledger a svg,.campus-link svg,.end-mail svg,.arc-row h3 span{transition:translate .25s,rotate .25s}
+#profil .contact-ledger a:is(:hover,:focus-visible) svg,.campus-link:is(:hover,:focus-visible) svg{translate:0 -3px;rotate:-8deg}
+@media(max-width:540px){.waypoints{font-size:12px;gap:13px}.waypoints a:last-child{display:none}}
+@media(max-width:359px){.waypoints{font-size:11px;gap:11px}#profil .mast{gap:1px}}
+
+/* A relic glints once, then waits. Hover, focus or a pinned preview takes priority. */
+#arc .in-frame .row-sample:not(.is-peek,.open) .sleeve{animation:folio-relic 6.8s ease-in-out var(--shimmer) infinite}
+@keyframes folio-relic{0%,66%,100%{translate:0 0;filter:brightness(1)}82%{translate:0 -5px;filter:brightness(1.28) drop-shadow(0 3px 8px color-mix(in srgb,var(--tint) 37%,transparent))}}
+#arc .case-row-link{position:relative;transition:background-color .24s}
+#arc .case-row-link:after{content:'';position:absolute;left:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--tint),transparent);width:100%;transform:scaleX(0);transform-origin:left;transition:transform .42s;pointer-events:none}
+#arc .case-row-link:is(:focus-visible,:hover,:active):after{transform:scaleX(1)}
+#arc .case-row-link h3 span{display:inline-block;color:var(--tint)}
+#arc .case-row-link:is(:focus-visible,:hover,:active) h3 span{translate:4px -3px}
+#arc .case-row-link .sample-face img{transition:scale .48s cubic-bezier(.2,.78,.22,1);scale:.94}
+#arc .case-row-link :is(.is-peek,.open) .sample-face img{scale:1}
+
+/* Highlight the actual chain; the SVG endpoints still belong to the dial projection. */
+#routes .route-lit{stroke:#ffe3aa;stroke-width:2.15;filter:drop-shadow(0 0 3px #ffbe59);animation:folio-trace .42s ease-out var(--hop) backwards}
+@keyframes folio-trace{from{stroke-width:1;opacity:.55}55%{stroke-width:3.6;stroke:#fffaf1}}
+#skill-detail[open]{animation:folio-dialog .27s cubic-bezier(.17,.78,.22,1)}
+#skill-detail[open]::backdrop{animation:folio-veil .23s ease-out}
+@keyframes folio-dialog{from{opacity:.58;translate:0 12px;scale:.98}}
+@keyframes folio-veil{from{opacity:0}}
+#detail-children button small{transition:translate .18s}
+#detail-children button:is(:hover,:focus-visible) small[aria-hidden]{translate:3px 0}
+
+/* Each persona already owns a metal color. Carry it into the seal and the switch. */
+.pc-stage.in-frame .pc-seal svg{animation:folio-seal 3.5s ease-in-out infinite}
+@keyframes folio-seal{0%,100%{filter:none;scale:1}50%{filter:drop-shadow(0 0 5px currentColor);scale:1.16}}
+.pc-choice{transition:translate .2s,background-color .2s}
+.pc-choice:is(:hover,:focus-visible){translate:0 -3px}
+.pc-window{position:relative}
+.pc-window.changing img{animation:folio-switch .54s cubic-bezier(.14,.76,.31,1)}
+.pc-window.changing:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 32%,var(--pc-pale) 49%,transparent 62%);opacity:0;animation:folio-foil .72s ease-out}
+@keyframes folio-switch{from{scale:1.055;filter:brightness(1.32) saturate(.45)}}
+@keyframes folio-foil{0%{translate:-100% 0;opacity:0}42%{opacity:.34}100%{translate:100% 0;opacity:0}}
+
+/* The lamp is a real control, not a second link to the mail client. */
+.lantern-key{background:none;color:inherit;padding:0;width:min(100%,258px);border:0;justify-self:center;cursor:pointer;position:relative;display:grid;place-items:center;touch-action:manipulation}
+.lantern-key:focus-visible{outline:2px dashed #ffe0a6;outline-offset:4px}
+.lantern-key .end-art{position:relative;inset:auto;z-index:0;opacity:1;width:100%}
+.lantern-key .end-art svg{transition:filter .5s,scale .45s}
+.lantern-key:before{content:'';position:absolute;inset:-36%;pointer-events:none;background:radial-gradient(closest-side,#ffbc595e,transparent);opacity:0;transition:opacity .58s}
+.end-call.lit .lantern-key:before,.lantern-key:is(:hover,:focus-visible):before,.end-call:has(.end-mail:is(:hover,:focus-visible)) .lantern-key:before{opacity:1}
+.end-call.lit .end-art svg,.lantern-key:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 18px #ffc35f);scale:1.11}
+.end-call.lit .end-orbit{animation:folio-ignite .86s cubic-bezier(.2,.78,.3,1)}
+@keyframes folio-ignite{0%{opacity:.18;scale:.66}66%{scale:1.14;opacity:1}100%{scale:1}}
+.end-call.in-frame .end-orbit:before{animation:folio-orbit 46s linear infinite}
+@keyframes folio-orbit{to{rotate:360deg}}
+.end-call .valley-embers{left:50%;transition:opacity .52s;opacity:.52}
+.end-call:is(.lit,:has(.end-mail:is(:focus-visible,:hover))) .valley-embers{opacity:1}
+.in-frame .valley-embers i{animation:folio-firefly var(--period) ease-in-out var(--offset) infinite}
+@keyframes folio-firefly{0%{opacity:0;translate:0 80px}43%{opacity:1;translate:var(--wind) 0}100%{opacity:0;translate:0 -85px}}
+.end-mail:is(:hover,:focus-visible) svg{translate:3px -2px;rotate:-9deg}
+@media(max-width:660px){.end-call .end-inner{position:relative}.end-call .end-invite{position:relative}.lantern-key{position:absolute;top:5px;right:0;width:74px}.end-call .end-inner{padding-top:64px}.end-kicker{padding-right:66px}.end-call .valley-embers{left:65%}}
+</style>
+</head>
 <body><a class="skip" href="#arc">Langsung ke katalog</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-star" viewBox="0 0 32 32"><path fill="currentColor" d="m16 1 2.9 11.5L30 16l-11.1 3.3L16 31l-3.2-11.7L2 16l10.8-3.5z"/><path stroke="currentColor" fill="none" d="m6 6 20 20M26 6 6 26"/></symbol>
@@ -643,8 +740,15 @@ const resize=new ResizeObserver(measure);resize.observe(map);measure();document.
 if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
  map.classList.add('dial-anim');const reveal=()=>map.classList.add('is-live');
  if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(([entry])=>{const inView=entry.intersectionRatio>=.25;map.classList.toggle('signal-in-view',inView);if(inView)reveal()},{threshold:.25});
-  io.observe(map);setTimeout(reveal,3500);
+  const io=new IntersectionObserver(([entry])=>{
+   const shortView=(entry.rootBounds?.height ?? innerHeight)<=entry.boundingClientRect.height*.25;
+   const inView=entry.isIntersecting && (shortView || entry.intersectionRatio>=.25);
+   map.classList.toggle('signal-in-view',inView);
+   if(inView)reveal();
+  },{threshold:[0,.25]});
+  // A slow reader should still see the first bloom. Keyboard focus can reveal it early.
+  io.observe(map);
+  map.addEventListener('focusin',reveal,{once:true});
  }else{reveal();map.classList.add('signal-in-view')}
 }
 
@@ -695,8 +799,11 @@ if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
   function setPortrait() {
     if(!active)return;
     const img=byId('portrait'); img.alt=active.alt;
-    img.src=motion.matches?active.still:active.gif;
+    const still=motion.matches || document.documentElement.hasAttribute('data-quiet');
+    const next=still?active.still:active.gif;
+    if(img.getAttribute('src')!==next)img.src=next;
   }
+  document.addEventListener('atlas-motion',setPortrait);
   function renderTraits(target,c){
     const groups=c.traits.map(([label,items])=>{
       const group=el('div','pc-fact'), list=el('ul'), detail=el('dd');
@@ -748,4 +855,137 @@ if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
 })();
 
 })();
-</script></body></html>
+</script>
+<script>
+/* A quiet reading mode shared by the cover and the individual chapters. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const storageKey = 'portfolio-rpg:quiet';
+  const mast = document.querySelector('#profil .mast, header.top');
+  if (!mast) return;
+  let quiet = false;
+  try { quiet = localStorage.getItem(storageKey) === '1'; } catch { /* storage can be disabled */ }
+  const control = document.createElement('button');
+  control.className = 'motion-switch';
+  control.type = 'button';
+  control.setAttribute('aria-label', 'Jeda animasi');
+  control.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/><path d="M6 4l14 8-14 8z"/></svg>';
+  mast.insertBefore(control, document.getElementById('reverse'));
+  function sync() {
+    const paused = media.matches || quiet;
+    root.toggleAttribute('data-quiet', paused);
+    control.hidden = media.matches;
+    control.title = paused ? 'Lanjutkan animasi' : 'Jeda animasi';
+    control.setAttribute('aria-pressed', String(paused));
+    if (paused) document.getAnimations().filter(a => !a.animationName && !a.transitionProperty).forEach(a => a.cancel());
+    document.dispatchEvent(new Event('atlas-motion'));
+  }
+  control.addEventListener('click', () => {
+    quiet = !quiet;
+    try { localStorage.setItem(storageKey, quiet ? '1' : '0'); } catch { /* session-only fallback */ }
+    sync();
+  });
+  media.addEventListener('change', sync);
+  window.addEventListener('storage', e => {
+    if (e.key === storageKey) { quiet = e.newValue === '1'; sync(); }
+  });
+  sync();
+})();
+/* Daylight, starmap, relics and the last light in the valley. */
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const cover = $('#profil');
+  const nav = document.createElement('nav');
+  nav.className = 'waypoints';
+  nav.setAttribute('aria-label','Jelajahi portofolio');
+  for (const [id, name] of [['arc','Karya'],['skills','Skill'],['characters','Persona'],['kontak','Kontak']]) {
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = name;
+    nav.append(link);
+  }
+  cover.querySelector('.mast').prepend(nav);
+
+  // Each layer lives in the coordinate space of its own artwork.
+  const sky = $('.constellation');
+  const thread = sky.querySelector('.night-thread path').cloneNode(false);
+  thread.setAttribute('class','comet-thread');
+  thread.setAttribute('pathLength','100');
+  thread.setAttribute('aria-hidden','true');
+  sky.querySelector('.night-thread').after(thread);
+  function fireflies(host, cls, count) {
+    const swarm = document.createElement('span');
+    swarm.className = cls;
+    swarm.setAttribute('aria-hidden','true');
+    for (let i=0;i<count;i++) {
+      const mote = document.createElement('i');
+      mote.style.cssText = `--x:${(i*37+9)%98}%;--y:${(i*53+31)%91}%;--wind:${i%2 ? 24 : -16}px;--period:${4+i%6*.65}s;--offset:${-i*.73}s`;
+      swarm.append(mote);
+    }
+    host.prepend(swarm);
+  }
+  fireflies(cover,'valley-air',18);
+  document.querySelectorAll('.arc-row').forEach((row, i) => row.style.setProperty('--shimmer',`${-i*1.76}s`));
+
+  // Follow the actual ancestors, including routes reached through the mobile dialog.
+  const node = $('#nodes'), routes = new Map();
+  for (const line of document.querySelectorAll('#routes [data-route-to]')) routes.set(line.dataset.routeTo,line);
+  function trace(id) {
+    const path = [];
+    while (routes.has(id) && path.length < routes.size) {
+      const line = routes.get(id);
+      if (!line.hasAttribute('stroke-dasharray')) path.unshift(line);
+      id = line.dataset.routeFrom;
+    }
+    for (const line of routes.values()) {
+      const i = path.indexOf(line);
+      line.classList.toggle('route-lit',i >= 0);
+      if (i >= 0) line.style.setProperty('--hop',`${i*105}ms`);
+    }
+  }
+  const selected = () => node.querySelector('.selected')?.dataset.node;
+  for (const button of node.querySelectorAll('[data-node]')) {
+    button.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') trace(button.dataset.node); });
+    button.addEventListener('focus', () => trace(button.dataset.node));
+    button.addEventListener('blur', () => trace(selected()));
+    button.addEventListener('pointerleave', () => trace(selected()));
+  }
+  $('#skill-detail').addEventListener('close', () => trace(selected()));
+  const sheet = $('.pc-sheet');
+  new MutationObserver(() => {
+    // Restart only this portrait's entrance; do not reset its native GIF or its gauges.
+    const stage = sheet.querySelector('.pc-window');
+    stage.classList.remove('changing');
+    void stage.offsetWidth;
+    stage.classList.add('changing');
+  }).observe(sheet,{attributes:true,attributeFilter:['data-active']});
+
+  const scene = $('.end-call'), art = scene.querySelector('.end-art');
+  const lantern = document.createElement('button');
+  lantern.className = 'lantern-key';
+  lantern.type = 'button';
+  lantern.setAttribute('aria-label','Terangi lembah');
+  lantern.setAttribute('aria-pressed','false');
+  lantern.title = 'Terangi lembah';
+  art.replaceWith(lantern);
+  lantern.append(art);
+  fireflies(scene,'valley-embers',22);
+  lantern.addEventListener('click', () => {
+    const lit = scene.classList.toggle('lit');
+    lantern.setAttribute('aria-pressed', String(lit));
+    lantern.title = lit ? 'Redupkan lentera' : 'Terangi lembah';
+  });
+  // Stop the ornamental loops when the reader is elsewhere in the atlas.
+  const parts = document.querySelectorAll('#profil,.arc-row,.pc-stage,.end-call');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const e of entries) e.target.classList.toggle('in-frame', e.isIntersecting);
+    });
+    parts.forEach(el => observer.observe(el));
+  } else parts.forEach(el => el.classList.add('in-frame'));
+})();
+</script>
+</body></html>
