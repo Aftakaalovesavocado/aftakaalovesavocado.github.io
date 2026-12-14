@@ -60,7 +60,7 @@ article+article{margin-top:22px}
 .columns strong{font-size:.985em}
 .study,.award{border-top:1px solid var(--rule);padding-top:23px;margin-top:25px}
 .study h2,.award h2{margin-bottom:.67em}
-.study a,.award a{font-size:.94em}
+.study a,.award a{font-size:.94em}.award a{display:block;padding:.35em 0}
 .project{display:block;font-weight:400;color:var(--text)}
 .project+.project{padding-top:20px;border-top:1px solid var(--rule);margin-top:19px}
 .project:is(:hover,:focus-visible){text-decoration:none}
@@ -86,6 +86,7 @@ footer{border-top:1px solid var(--ink);padding-block:13px 24px}
 .paper-link{display:none}
 @page{size:A4;margin:14mm}
 @media print{
+  .columns .award a{padding:0;line-height:1.2}.columns .award a+a{margin-top:1mm}
   body{font:12pt/1.3 Arial,sans-serif;border-top:2pt solid var(--ink);color:#192e38;background:white}
   .bar,footer,.field:before,.project span,.study span,.award span,address span{display:none}
   .wrap{width:100%}.identity{grid-template-columns:1fr 32mm;grid-template-areas:'name portrait' 'bio portrait';gap:3mm 7mm;padding:5mm 0}
@@ -222,8 +223,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <section aria-labelledby="work">
         <h2 id="work">Pengalaman lapangan</h2>
         <article>
-          <p class="meta">2025 · Site Muara Lawa</p>
-          <h3>PT United Tractors</h3>
+          <p class="meta">11 bulan · Site Muara Lawa</p>
+          <h3><a href="../muara-lawa.html">PT United Tractors ↗</a></h3>
           <p><strong>Magang mekanik alat berat.</strong> Melakukan perawatan dan inspeksi berkala pada <i lang="en">light dump truck</i> UD Trucks Quester serta menggunakan Tech Tool untuk diagnosis.</p>
         </article>
         <article>
@@ -257,6 +258,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </section>
       <section class="award" aria-labelledby="recognition">
         <h2 id="recognition">Penghargaan tim</h2>
+        <a href="../hackathon.html">Juara 2 · UT Digital Hackathon 2026 · PALD <span aria-hidden="true">↗</span></a>
+        <a href="../sobat.html">Juara 3 · SOBAT Competition 2026 · FGV <span aria-hidden="true">↗</span></a>
         <a href="../astranauts.html">Astranauts 2026 · Best Finalist Idea Track <span aria-hidden="true">↗</span></a>
       </section>
     </div>
